@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kirjat – Kirjavinkki</title>
+  <meta name="description" content="Kirjavinkin suosittelemat kirjat taulukkona: kirjan nimi, kirjailija, ilmestymisvuosi ja genre.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Siirry sisältöön</a>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">
+      <img src="images/logo.svg" alt="" width="40" height="40">
+      <span>Kirjavinkki</span>
+    </a>
+    <nav aria-label="Päävalikko">
+      <ul>
+        <li><a href="index.html">Etusivu</a></li>
+        <li><a href="kirjat.html" aria-current="page">Kirjat</a></li>
+        <li><a href="genret.html">Genret</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1>Suositellut kirjat</h1>
+    <p>Taulukossa ovat kaikki suosituksemme ilmestymisvuoden mukaan.</p>
+
+    <img class="page-image" src="https://images.unsplash.com/photo-1550399105-c4db5fb85c18?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Pino vanhoja kirjoja, joiden selissä näkyy eri nimiä" width="1200" height="800">
+
+    <!-- Kääre mahdollistaa taulukon vierityksen sivusuunnassa kapealla näytöllä -->
+    <div class="table-wrapper">
+      <table>
+        <caption>Kirjavinkin suosittelemat kirjat</caption>
+        <thead>
+          <tr>
+            <th scope="col">Kirja</th>
+            <th scope="col">Kirjailija</th>
+            <th scope="col">Vuosi</th>
+            <th scope="col">Genre</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Muumipeikko ja pyrstötähti</td><td>Tove Jansson</td><td>1946</td><td>Lastenkirja</td></tr>
+          <tr><td>1984</td><td>George Orwell</td><td>1949</td><td>Dystopia</td></tr>
+          <tr><td>Tuntematon sotilas</td><td>Väinö Linna</td><td>1954</td><td>Sotaromaani</td></tr>
+          <tr><td>Taru sormusten herrasta</td><td>J. R. R. Tolkien</td><td>1954</td><td>Fantasia</td></tr>
+          <tr><td>Harry Potter ja viisasten kivi</td><td>J. K. Rowling</td><td>1997</td><td>Fantasia</td></tr>
+          <tr><td>Puhdistus</td><td>Sofi Oksanen</td><td>2008</td><td>Historiallinen romaani</td></tr>
+          <!-- Lisätyt rivit: rowspan yhdistää kaksi allekkaista solua, colspan kaksi vierekkäistä -->
+          <tr><td>Hobitti</td><td rowspan="2">J. R. R. Tolkien</td><td>1937</td><td>Fantasia</td></tr>
+          <tr><td>Silmarillion</td><td colspan="2">1977, fantasia (julkaistu kirjailijan kuoleman jälkeen)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Kirjavinkki – opiskeluprojekti, Verkkosivustotekniikat 2026</p>
+    <p>Kuvat: <a href="https://unsplash.com">Unsplash</a></p>
+  </footer>
+</body>
+</html>

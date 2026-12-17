@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <!-- Mobiililaite näyttää sivun oman leveytensä mukaan -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kirjavinkki – lukuvinkkejä joka makuun</title>
+  <meta name="description" content="Kirjavinkki suosittelee klassikoita ja uutuuksia. Löydä seuraava luettava kirja genren tai kirjailijan mukaan.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Ohituslinkki: näppäimistön käyttäjä pääsee suoraan sisältöön -->
+  <a class="skip-link" href="#main">Siirry sisältöön</a>
+
+  <header class="site-header">
+    <!-- Logo vie aina etusivulle -->
+    <a class="logo" href="index.html">
+      <img src="images/logo.svg" alt="" width="40" height="40">
+      <span>Kirjavinkki</span>
+    </a>
+    <nav aria-label="Päävalikko">
+      <ul>
+        <li><a href="index.html" aria-current="page">Etusivu</a></li>
+        <li><a href="kirjat.html">Kirjat</a></li>
+        <li><a href="genret.html">Genret</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1>Löydä seuraava hyvä kirja</h1>
+    <p class="lead">Kirjavinkki kokoaa yhteen lukemisen arvoiset kirjat: kotimaiset klassikot, rakastetut fantasiasarjat ja ajattomat romaanit.</p>
+
+    <!-- Keskitetty kuva, joka skaalautuu mobiiliin -->
+    <img class="center-image" src="https://images.unsplash.com/photo-1457276587196-a9d53d84c58b?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Puinen kirjahylly täynnä eri värisiä kirjoja" width="1200" height="800">
+
+    <section>
+      <h2>Kuukauden kirja</h2>
+      <p><strong>Tuntematon sotilas</strong> (Väinö Linna, 1954) seuraa konekiväärikomppanian miehiä jatkosodassa. Kirja on yhä yksi Suomen luetuimmista romaaneista.</p>
+    </section>
+
+    <section>
+      <h2>Näin käytät sivustoa</h2>
+      <p>Selaa <a href="kirjat.html">kirjalistaa</a>, jos tiedät jo kirjailijan. Jos haet tunnelmaa, aloita <a href="genret.html">genreistä</a>.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Kirjavinkki – opiskeluprojekti, Verkkosivustotekniikat 2026</p>
+    <p>Kuvat: <a href="https://unsplash.com">Unsplash</a></p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,227 @@
+/* ===== Perusasetukset ===== */
+
+/* Leveys sisältää reunuksen ja täytteen, jolloin mitat ovat ennustettavia */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #fbf7f0;   /* kermanvalkoinen */
+  color: #3b2a1f;              /* tummanruskea */
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+
+  /* Footer pysyy alareunassa: body on pystysuuntainen flex ja vähintään ruudun korkuinen */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ===== Otsikot ===== */
+
+h1,
+h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #8b3a1a;              /* ruosteenpunainen */
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 2.25rem;
+  margin-top: 0;
+}
+
+/* Pääotsikon ensimmäinen kirjain 1,5 kertaa muuta tekstiä suurempi ja eri värinen */
+h1::first-letter {
+  font-size: 1.5em;
+  color: #2f5d50;              /* tummanvihreä */
+}
+
+/* ===== Linkit ===== */
+
+a {
+  color: #8b3a1a;
+}
+
+/* Näkyvä kohdistus näppäimistön käyttäjälle */
+a:focus-visible {
+  outline: 3px solid #2f5d50;
+  outline-offset: 2px;
+}
+
+/* Ohituslinkki näkyy vain, kun siihen siirrytään Tab-näppäimellä */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  background: #ffffff;
+  padding: 0.5rem 1rem;
+  z-index: 10;
+}
+
+/* ===== Header ja navigaatio ===== */
+
+.site-header {
+  background-color: #3b2a1f;
+  color: #fbf7f0;
+  padding: 0.75rem 1.5rem;
+
+  /* Flexbox: logo vasemmalle, valikko oikealle */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+/* Logo vasemmassa yläkulmassa */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #fbf7f0;
+  font-family: Georgia, serif;
+  font-size: 1.375rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.site-header nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 1.25rem;
+}
+
+.site-header nav a {
+  color: #fbf7f0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  text-decoration: none;
+  padding: 0.25rem 0;
+}
+
+.site-header nav a:hover,
+.site-header nav a[aria-current="page"] {
+  border-bottom: 2px solid #e8cfa0;
+}
+
+.site-header nav a:focus-visible {
+  outline-color: #e8cfa0;
+}
+
+/* ===== Pääsisältö ===== */
+
+main {
+  flex: 1;                     /* täyttää vapaan tilan, footer painuu alas */
+  width: 100%;
+  max-width: 900px;            /* rivit eivät veny liian pitkiksi isolla näytöllä */
+  margin: 0 auto;              /* keskittää sisällön */
+  padding: 2rem 1.5rem;
+}
+
+.lead {
+  font-size: 1.2rem;
+}
+
+/* Keskitetty kuva: lohkoelementti + automaattiset sivumarginaalit */
+.center-image {
+  display: block;
+  margin: 1.5rem auto;
+  max-width: 100%;             /* ei koskaan leveämpi kuin säiliö -> skaalautuu mobiiliin */
+  height: auto;                /* säilyttää kuvasuhteen */
+  border-radius: 8px;
+}
+
+.page-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 320px;
+  object-fit: cover;           /* rajaa kuvan vääristämättä */
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+
+/* ===== Taulukko ===== */
+
+.table-wrapper {
+  overflow-x: auto;            /* kapealla näytöllä taulukkoa voi vierittää sivuttain */
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+}
+
+caption {
+  text-align: left;
+  font-weight: bold;
+  padding-bottom: 0.5rem;
+}
+
+th,
+td {
+  border: 1px solid #d8c8b0;
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background-color: #3b2a1f;
+  color: #fbf7f0;
+}
+
+/* ===== Genrelista ===== */
+
+.genre-list li {
+  margin-bottom: 0.5rem;
+}
+
+.genre-list ul {
+  margin-top: 0.25rem;
+}
+
+/* ===== Footer ===== */
+
+.site-footer {
+  background-color: #3b2a1f;
+  color: #fbf7f0;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+}
+
+.site-footer p {
+  margin: 0.25rem 0;
+}
+
+.site-footer a {
+  color: #e8cfa0;
+}
+
+/* ===== Mobiili (alle 600 px) ===== */
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  /* Logo ja valikko allekkain */
+  .site-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  main {
+    padding: 1.25rem 1rem;
+  }
+}
