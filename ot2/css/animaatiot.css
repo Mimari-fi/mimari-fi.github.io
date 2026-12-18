@@ -1,0 +1,203 @@
+/* ===== OT2B: CSS-animaatiot =====
+   Tämä tiedosto ladataan style.css:n jälkeen vain animaatiot.html-sivulla. */
+
+/* ----- A) Header: taustakuva zoomaa hitaasti, teksti liukuu sisään ----- */
+
+.otsikko {
+  position: relative;
+  overflow: hidden;            /* zoomaava kuva ei valu laatikon yli */
+  isolation: isolate;          /* ::before jää tekstin taakse */
+  background-image: none;      /* kuva siirretään ::before-elementtiin */
+}
+
+/* Taustakuva omassa kerroksessaan, jotta vain kuva liikkuu, teksti ei */
+.otsikko::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(30, 20, 12, 0.6), rgba(30, 20, 12, 0.6)),
+    url("https://images.unsplash.com/photo-1673162802561-dd53ec4be651?w=1600&q=75&auto=format&fit=crop");
+  background-size: cover;
+  background-position: center;
+  animation: zoomaa 20s ease-in-out infinite alternate;
+}
+
+@keyframes zoomaa {
+  from { transform: scale(1); }
+  to   { transform: scale(1.05); }
+}
+
+/* Otsikko tulee vasemmalta ja ilmestyy näkyviin */
+.otsikko h1 {
+  animation: liuku-sisaan 1.2s ease-out both;
+}
+
+/* Alaotsikko tulee perässä pienellä viiveellä */
+.otsikko p {
+  animation: liuku-sisaan 1.2s ease-out 0.4s both;
+}
+
+@keyframes liuku-sisaan {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ----- B) Navigointipainikkeet: liukuva taustaväri ja liikkuva ikoni ----- */
+
+.navigaatio a {
+  /* Taustaväri piilossa vasemmalla, siirtyy esiin hoverissa */
+  background-image: linear-gradient(#8b3a1a, #8b3a1a);
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  transition: background-size 0.3s ease, padding-left 0.3s ease;
+}
+
+.navigaatio a:hover,
+.navigaatio a:focus-visible {
+  background-color: transparent;   /* style.css:n tasaväri pois, liukuma tilalle */
+  background-size: 100% 100%;
+  padding-left: 1.6rem;
+}
+
+.navigaatio i {
+  transition: transform 0.3s ease;
+}
+
+.navigaatio a:hover i,
+.navigaatio a:focus-visible i {
+  transform: scale(1.3) rotate(-10deg);
+}
+
+/* ----- C) Korttien kuvat: neljä erilaista animaatiota ----- */
+
+/* Kortit ilmestyvät sivun latautuessa vuorotellen alhaalta */
+.kortti {
+  animation: nouse 0.6s ease-out backwards;   /* backwards: hover-siirto toimii animaation jälkeen */
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.kortti:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(59, 42, 31, 0.25);
+}
+
+@keyframes nouse {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Viive kasvaa kortti kortilta, jolloin ne tulevat esiin aaltona */
+.kortti1  { animation-delay: 0.05s; }
+.kortti2  { animation-delay: 0.10s; }
+.kortti3  { animation-delay: 0.15s; }
+.kortti4  { animation-delay: 0.20s; }
+.kortti5  { animation-delay: 0.25s; }
+.kortti6  { animation-delay: 0.30s; }
+.kortti7  { animation-delay: 0.35s; }
+.kortti8  { animation-delay: 0.40s; }
+.kortti9  { animation-delay: 0.45s; }
+.kortti10 { animation-delay: 0.50s; }
+.kortti11 { animation-delay: 0.55s; }
+.kortti12 { animation-delay: 0.60s; }
+
+.korttikuva {
+  transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+/* 1. sarakkeen kuvat: zoom */
+.kortti:nth-of-type(4n + 1):hover .korttikuva {
+  transform: scale(1.12);
+}
+
+/* 2. sarakkeen kuvat: mustavalkoisesta väreihin */
+.kortti:nth-of-type(4n + 2) .korttikuva {
+  filter: grayscale(100%);
+}
+
+.kortti:nth-of-type(4n + 2):hover .korttikuva {
+  filter: grayscale(0%);
+}
+
+/* 3. sarakkeen kuvat: kevyt kierto ja zoom */
+.kortti:nth-of-type(4n + 3):hover .korttikuva {
+  transform: rotate(3deg) scale(1.1);
+}
+
+/* 4. sarakkeen kuvat: jatkuva hidas "hengitys" */
+.kortti:nth-of-type(4n + 4) .korttikuva {
+  animation: hengitys 4s ease-in-out infinite;
+}
+
+@keyframes hengitys {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.06); }
+}
+
+/* ----- D) Mainosbannerit: kuva liukuu, teksti nousee esiin ----- */
+
+.mainoskuva {
+  animation: panorointi 12s ease-in-out infinite alternate;
+}
+
+@keyframes panorointi {
+  from { object-position: 30% 50%; }
+  to   { object-position: 70% 50%; }
+}
+
+.mainosteksti {
+  transform: translateY(35%);
+  transition: transform 0.4s ease;
+}
+
+.mainos:hover .mainosteksti {
+  transform: translateY(0);
+}
+
+/* Mainoksen otsikko sykkii huomion kiinnittämiseksi */
+.mainosotsikko {
+  animation: syke 2.5s ease-in-out infinite;
+}
+
+@keyframes syke {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.6; }
+}
+
+/* ----- Saavutettavuus: animaatiot pois, jos käyttäjä on pyytänyt vähemmän liikettä ----- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ----- Mobiili: ei hover-tilaa, joten mainosteksti näkyy kokonaan ----- */
+
+@media (max-width: 599px) {
+  .mainosteksti {
+    transform: none;
+  }
+
+  /* Raskas taustazoomaus pois pieneltä näytöltä */
+  .otsikko::before {
+    animation: none;
+  }
+}

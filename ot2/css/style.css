@@ -1,0 +1,274 @@
+/* ===== Perusasetukset ===== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #fbf7f0;   /* kermanvalkoinen */
+  color: #3b2a1f;              /* tummanruskea */
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+h1,
+h2 {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+/* ===== Grid-rakenne: iso näyttö (yli 900 px) ===== */
+
+.sivu {
+  display: grid;
+  grid-template-columns: 220px repeat(4, 1fr);   /* navigaatio + 4 korttisaraketta */
+  grid-template-areas:
+    "navigaatio otsikko  otsikko  otsikko  otsikko"
+    "navigaatio kortti1  kortti2  kortti3  kortti4"
+    "navigaatio kortti5  kortti6  kortti7  kortti8"
+    "navigaatio kortti9  kortti10 kortti11 kortti12"
+    "navigaatio mainos1  mainos1  mainos2  mainos2";
+  gap: 1rem;
+  min-height: 100vh;
+}
+
+/* main ei luo omaa laatikkoa, joten kortit ovat gridin suoria lapsia */
+main {
+  display: contents;
+}
+
+/* Osioiden nimet: jokainen osio sijoittuu nimettyyn alueeseen */
+.navigaatio { grid-area: navigaatio; }
+.otsikko    { grid-area: otsikko; }
+.kortti1    { grid-area: kortti1; }
+.kortti2    { grid-area: kortti2; }
+.kortti3    { grid-area: kortti3; }
+.kortti4    { grid-area: kortti4; }
+.kortti5    { grid-area: kortti5; }
+.kortti6    { grid-area: kortti6; }
+.kortti7    { grid-area: kortti7; }
+.kortti8    { grid-area: kortti8; }
+.kortti9    { grid-area: kortti9; }
+.kortti10   { grid-area: kortti10; }
+.kortti11   { grid-area: kortti11; }
+.kortti12   { grid-area: kortti12; }
+.mainos1    { grid-area: mainos1; }
+.mainos2    { grid-area: mainos2; }
+
+/* ===== Navigaatio ===== */
+
+.navigaatio {
+  background-color: #3b2a1f;
+  padding: 1.5rem 0;
+}
+
+.navigaatio ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: sticky;            /* valikko pysyy näkyvissä vieritettäessä */
+  top: 1rem;
+}
+
+.navigaatio a {
+  display: block;
+  padding: 0.9rem 1.25rem;
+  color: #fbf7f0;
+  font-size: 1.1rem;
+  text-decoration: none;
+}
+
+.navigaatio a:hover,
+.navigaatio a:focus-visible {
+  background-color: #8b3a1a;
+}
+
+.navigaatio a:focus-visible {
+  outline: 3px solid #e8cfa0;
+  outline-offset: -3px;
+}
+
+/* Ikonille vakioleveys, jotta tekstit ovat samassa linjassa */
+.navigaatio i {
+  width: 1.5rem;
+  text-align: center;
+  margin-right: 0.5rem;
+}
+
+/* ===== Header: taustakuva ja teksti päällä ===== */
+
+.otsikko {
+  /* Tumma liukuväri kuvan päällä parantaa tekstin luettavuutta */
+  background-image:
+    linear-gradient(rgba(30, 20, 12, 0.6), rgba(30, 20, 12, 0.6)),
+    url("https://images.unsplash.com/photo-1673162802561-dd53ec4be651?w=1600&q=75&auto=format&fit=crop");
+  background-size: cover;
+  background-position: center;
+  color: #fbf7f0;
+  padding: 4rem 2rem;
+  border-radius: 0 0 8px 8px;
+  text-align: center;
+}
+
+.otsikko h1 {
+  margin: 0;
+  font-size: 3rem;
+}
+
+.otsikko p {
+  margin: 0.5rem 0 0;
+  font-size: 1.25rem;
+}
+
+/* ===== Kortit ===== */
+
+.kortti {
+  background-color: #ffffff;
+  border: 1px solid #e3d6c2;
+  border-radius: 8px;
+  overflow: hidden;            /* kuvan kulmat pyöristyvät kortin mukana */
+  padding-bottom: 1rem;
+}
+
+/* Kuvan rajaus: täyttää alueen vääristymättä */
+.korttikuva {
+  display: block;
+  width: 100%;                 /* joustava leveys kiinteän 300 px:n sijaan */
+  height: 180px;
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+
+.kortti h2 {
+  font-size: 1.15rem;
+  color: #8b3a1a;
+  margin: 0.75rem 1rem 0.25rem;
+}
+
+.kortti p {
+  margin: 0 1rem;
+  font-size: 0.95rem;
+}
+
+.kortti .kirjailija {
+  color: #6b5442;
+  font-style: italic;
+  margin-bottom: 0.4rem;
+}
+
+/* ===== Mainokset (EXTRA: kuva ja teksti päällekkäin) ===== */
+
+.mainos {
+  display: grid;               /* mainoksen sisällä oma grid, jossa yksi solu */
+  min-height: 220px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+/* Kuva ja teksti sijoitetaan samaan soluun, jolloin ne ovat päällekkäin */
+.mainoskuva,
+.mainosteksti {
+  grid-area: 1 / 1;
+}
+
+.mainoskuva {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mainosteksti {
+  align-self: end;             /* teksti solun alareunaan */
+  background-color: rgba(30, 20, 12, 0.75);
+  color: #fbf7f0;
+  padding: 1rem 1.25rem;
+}
+
+.mainosteksti p {
+  margin: 0;
+}
+
+.mainosotsikko {
+  font-family: Georgia, serif;
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+/* ===== Tabletti (600–900 px) ===== */
+
+@media (max-width: 900px) {
+  .sivu {
+    grid-template-columns: 180px 1fr 1fr;
+    grid-template-areas:
+      "navigaatio otsikko  otsikko"
+      "navigaatio kortti1  kortti2"
+      "navigaatio kortti3  kortti4"
+      "navigaatio kortti5  kortti6"
+      "navigaatio kortti7  kortti8"
+      "navigaatio kortti9  kortti10"
+      "navigaatio kortti11 kortti12"
+      "navigaatio mainos1  mainos2";
+  }
+
+  .otsikko h1 {
+    font-size: 2.25rem;
+  }
+}
+
+/* ===== Mobiili (alle 600 px) ===== */
+
+@media (max-width: 599px) {
+  .sivu {
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      "navigaatio otsikko"
+      "kortti1    kortti1"
+      "kortti2    kortti2"
+      "kortti3    kortti3"
+      "kortti4    kortti4"
+      "kortti5    kortti5"
+      "kortti6    kortti6"
+      "kortti7    kortti7"
+      "kortti8    kortti8"
+      "kortti9    kortti9"
+      "kortti10   kortti10"
+      "kortti11   kortti11"
+      "kortti12   kortti12"
+      "mainos1    mainos1"
+      "mainos2    mainos2";
+    gap: 0.75rem;
+    padding: 0 0.75rem;
+  }
+
+  /* Pienempi fontti ja täyte mobiilissa */
+  .navigaatio {
+    padding: 0.5rem 0;
+    border-radius: 0 0 8px 8px;
+  }
+
+  .navigaatio ul {
+    position: static;
+  }
+
+  .navigaatio a {
+    font-size: 0.85rem;
+    padding: 0.4rem 0.6rem;
+  }
+
+  .navigaatio i {
+    margin-right: 0.25rem;
+  }
+
+  .otsikko {
+    padding: 1.5rem 1rem;
+  }
+
+  .otsikko h1 {
+    font-size: 1.6rem;
+  }
+
+  .otsikko p {
+    font-size: 1rem;
+  }
+}
