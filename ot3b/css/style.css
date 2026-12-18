@@ -1,0 +1,495 @@
+/* ===== Teemat: värit muuttujina =====
+   Vaalea teema on oletus. Tumma teema vaihtaa vain muuttujien arvot. */
+
+:root {
+  --bg: #fbf7f0;
+  --surface: #ffffff;
+  --text: #3b2a1f;
+  --muted: #6b5442;
+  --accent: #8b3a1a;
+  --accent-text: #ffffff;
+  --header-bg: #3b2a1f;
+  --header-text: #fbf7f0;
+  --border: #e3d6c2;
+  --card-back: #8b3a1a;
+}
+
+[data-theme="dark"] {
+  --bg: #1c1814;
+  --surface: #2a241f;
+  --text: #f1e9dc;
+  --muted: #c9b8a2;
+  --accent: #e8a77f;
+  --accent-text: #1c1814;
+  --header-bg: #110e0b;
+  --header-text: #f1e9dc;
+  --border: #4a3f35;
+  --card-back: #6e2c12;
+}
+
+/* ===== Perusasetukset ===== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1,
+h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--accent);
+  line-height: 1.2;
+}
+
+a {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  background: var(--surface);
+  padding: 0.5rem 1rem;
+}
+
+/* Piilottaa tekstin näkyvistä, mutta ruudunlukija lukee sen */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ===== Sivun vaihtoefekti: fade ===== */
+
+/* Sivu tulee näkyviin pehmeästi */
+main {
+  animation: fade-in 0.4s ease-out;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Linkkiä klikattaessa JavaScript lisää tämän luokan ja vaihtaa sivua vasta animaation jälkeen */
+body.fade-out main {
+  opacity: 0;
+  transition: opacity 0.25s ease-in;
+}
+
+/* ===== Header ja navigaatio ===== */
+
+.site-header {
+  background-color: var(--header-bg);
+  color: var(--header-text);
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.logo {
+  color: var(--header-text);
+  font-family: Georgia, serif;
+  font-size: 1.4rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.main-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Isolla näytöllä linkit ovat painikkeita */
+.main-nav a {
+  display: block;
+  color: var(--header-text);
+  text-decoration: none;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+}
+
+.main-nav a:hover {
+  border-color: var(--header-text);
+}
+
+.main-nav a[aria-current="page"] {
+  background-color: var(--header-text);
+  color: var(--header-bg);
+}
+
+.theme-toggle,
+.menu-toggle {
+  font: inherit;
+  color: var(--header-text);
+  background: transparent;
+  border: 1px solid var(--header-text);
+  border-radius: 6px;
+  padding: 0.45rem 0.8rem;
+  cursor: pointer;
+}
+
+.theme-toggle:hover,
+.menu-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Hampurilaispainike piilossa isolla näytöllä */
+.menu-toggle {
+  display: none;
+  font-size: 1.3rem;
+}
+
+/* ===== Pääsisältö ja footer ===== */
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.lead {
+  font-size: 1.15rem;
+}
+
+.site-footer {
+  background-color: var(--header-bg);
+  color: var(--header-text);
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+}
+
+.site-footer a {
+  color: var(--header-text);
+}
+
+/* ===== Kuvakaruselli ===== */
+
+.carousel {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.slide {
+  margin: 0;
+  position: relative;
+}
+
+/* Näkyvä dia liukuu pehmeästi esiin */
+.slide:not([hidden]) {
+  animation: fade-in 0.6s ease;
+}
+
+.slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+}
+
+/* Kuvateksti kuvan alareunassa */
+.slide figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 1rem 1.25rem;
+  background-color: rgba(20, 14, 9, 0.75);
+  color: #fbf7f0;
+}
+
+.slide figcaption strong {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 1.25rem;
+}
+
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+}
+
+.carousel-controls button {
+  font: inherit;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.carousel-controls button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.dots {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.dots button {
+  width: 0.9rem;
+  height: 0.9rem;
+  padding: 0;
+  background-color: var(--border);
+}
+
+.dots button[aria-current="true"] {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ===== Kuvagalleria ===== */
+
+.gallery {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: grid;
+  /* Sarakkeita mahtuu niin monta kuin tilaa riittää, vähintään 220 px leveinä */
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.gallery-item {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: zoom-in;
+  background: none;
+}
+
+.gallery-item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  height: auto;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.gallery-item:hover img,
+.gallery-item:focus-visible img {
+  transform: scale(1.05);
+}
+
+/* Lightbox: dialog sivun päällä */
+.lightbox {
+  border: none;
+  padding: 0;
+  background: transparent;
+  max-width: 92vw;
+  max-height: 92vh;
+  overflow: visible;
+}
+
+.lightbox::backdrop {
+  background-color: rgba(0, 0, 0, 0.85);
+}
+
+.lightbox figure {
+  margin: 0;
+}
+
+.lightbox img {
+  display: block;
+  max-width: 92vw;
+  max-height: 80vh;
+  border-radius: 6px;
+}
+
+.lightbox figcaption {
+  color: #ffffff;
+  text-align: center;
+  padding: 0.5rem;
+}
+
+.lightbox button {
+  position: fixed;
+  font-size: 1.5rem;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #1c1814;
+  cursor: pointer;
+}
+
+.lb-prev  { left: 1rem;  top: 50%; transform: translateY(-50%); }
+.lb-next  { right: 1rem; top: 50%; transform: translateY(-50%); }
+.lb-close { right: 1rem; top: 1rem; }
+
+/* ===== Muistipeli ===== */
+
+.game-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.game-info p {
+  margin: 0;
+}
+
+#restart {
+  font: inherit;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--accent);
+  color: var(--accent-text);
+  cursor: pointer;
+}
+
+/* Pelilauta: 4 × 4 korttia, joka skaalautuu näytön leveyden mukaan */
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  max-width: 480px;
+  margin: 1.5rem 0;
+}
+
+.card {
+  aspect-ratio: 1;             /* neliö kaikilla leveyksillä */
+  font-size: clamp(1.5rem, 8vw, 2.5rem);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background-color: var(--card-back);
+  color: transparent;          /* ikoni piilossa, kunnes kortti käännetään */
+  cursor: pointer;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.card:hover {
+  transform: scale(1.04);
+}
+
+.card.open,
+.card.matched {
+  background-color: var(--surface);
+  color: var(--accent);
+  transform: rotateY(180deg) scaleX(-1);   /* kääntöliike, ikoni pysyy oikein päin */
+}
+
+.card.matched {
+  border-color: var(--accent);
+  cursor: default;
+}
+
+.game-message {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--accent);
+  min-height: 1.5em;
+}
+
+/* ===== Mobiili (alle 700 px) ===== */
+
+@media (max-width: 700px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  /* Valikko on piilossa, kunnes hampurilaispainiketta painetaan */
+  .main-nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .main-nav.open {
+    display: flex;
+  }
+
+  .main-nav ul {
+    flex-direction: column;
+  }
+
+  .main-nav a {
+    padding: 0.7rem 0.9rem;
+  }
+
+  main {
+    padding: 1.25rem 1rem;
+  }
+
+  .slide figcaption {
+    position: static;           /* kuvateksti kuvan alle, ettei se peitä pientä kuvaa */
+  }
+
+  .lightbox button {
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1.2rem;
+  }
+}
+
+/* Vähemmän liikettä, jos käyttäjä on sitä pyytänyt */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

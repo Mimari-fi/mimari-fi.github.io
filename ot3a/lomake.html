@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Liity lukupiiriin – Kirjavinkki</title>
+  <meta name="description" content="Ilmoittaudu Kirjavinkin lukupiiriin: kerro yhteystietosi, lukutahtisi ja mitä genrejä luet mieluiten.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/lomake.css">
+  <!-- defer: skripti ajetaan vasta, kun HTML on luettu -->
+  <script src="js/lomake.js" defer></script>
+</head>
+<body>
+  <div class="sivu lomakesivu">
+
+    <nav class="navigaatio" aria-label="Päävalikko">
+      <ul>
+        <li><a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i> Etusivu</a></li>
+        <li><a href="#"><i class="fa-solid fa-book" aria-hidden="true"></i> Kirjat</a></li>
+        <li><a href="#"><i class="fa-solid fa-masks-theater" aria-hidden="true"></i> Genret</a></li>
+        <li><a href="lomake.html" aria-current="page"><i class="fa-solid fa-users" aria-hidden="true"></i> Lukupiiri</a></li>
+        <li><a href="#"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Yhteystiedot</a></li>
+      </ul>
+    </nav>
+
+    <header class="otsikko">
+      <h1>Liity lukupiiriin</h1>
+      <p>Yksi kirja kuussa, kahvia ja hyvää seuraa</p>
+    </header>
+
+    <main class="sisalto">
+      <p>Täytä lomake, niin lähetämme tiedon seuraavasta tapaamisesta. Tähdellä (*) merkityt kentät ovat pakollisia.</p>
+
+      <form id="lukupiiriLomake">
+
+        <!-- Yhteystiedot: label-elementin for-attribuutti viittaa kentän id:hen -->
+        <fieldset>
+          <legend>Yhteystiedot</legend>
+
+          <div class="kentta">
+            <label for="nimi">Nimi *</label>
+            <input type="text" id="nimi" name="nimi" required autocomplete="name">
+          </div>
+
+          <div class="kentta">
+            <label for="email">Sähköposti *</label>
+            <!-- type="email": selain tarkistaa, että osoitteessa on @ ja verkkotunnus -->
+            <input type="email" id="email" name="email" required autocomplete="email">
+          </div>
+
+          <div class="kentta">
+            <label for="puhelin">Puhelinnumero</label>
+            <!-- pattern: + ja maatunnus tai 0 alkuun, sitten 6–12 numeroa, välilyönnit sallittu -->
+            <input type="tel" id="puhelin" name="puhelin" autocomplete="tel"
+                   pattern="(\+358|0)[0-9 ]{6,12}" aria-describedby="puhelinOhje">
+            <p class="ohje" id="puhelinOhje">Esim. 040 123 4567 tai +358 40 123 4567</p>
+          </div>
+        </fieldset>
+
+        <!-- Radiopainikkeet: sama name, joten vain yksi voi olla valittuna -->
+        <fieldset>
+          <legend>Miten haluat osallistua? *</legend>
+          <div class="valinta">
+            <input type="radio" id="paikalla" name="osallistuminen" value="Paikan päällä" required>
+            <label for="paikalla">Paikan päällä</label>
+          </div>
+          <div class="valinta">
+            <input type="radio" id="etana" name="osallistuminen" value="Etänä">
+            <label for="etana">Etänä</label>
+          </div>
+          <div class="valinta">
+            <input type="radio" id="molemmat" name="osallistuminen" value="Molemmat käyvät">
+            <label for="molemmat">Molemmat käyvät</label>
+          </div>
+        </fieldset>
+
+        <!-- Valintaruudut: voi valita useamman -->
+        <fieldset>
+          <legend>Mitä genrejä luet mieluiten?</legend>
+          <div class="valinta">
+            <input type="checkbox" id="fantasia" name="genre" value="Fantasia">
+            <label for="fantasia">Fantasia</label>
+          </div>
+          <div class="valinta">
+            <input type="checkbox" id="klassikot" name="genre" value="Klassikot">
+            <label for="klassikot">Klassikot</label>
+          </div>
+          <div class="valinta">
+            <input type="checkbox" id="dekkarit" name="genre" value="Dekkarit">
+            <label for="dekkarit">Dekkarit</label>
+          </div>
+          <div class="valinta">
+            <input type="checkbox" id="historia" name="genre" value="Historialliset romaanit">
+            <label for="historia">Historialliset romaanit</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Lukutahti ja viesti</legend>
+
+          <div class="kentta">
+            <label for="tahti">Montako kirjaa luet kuukaudessa? *</label>
+            <!-- Alasvetovalikko: tyhjä ensimmäinen vaihtoehto pakottaa valitsemaan -->
+            <select id="tahti" name="tahti" required>
+              <option value="">Valitse</option>
+              <option value="alle yhden">Alle yhden</option>
+              <option value="1–2">1–2</option>
+              <option value="3–5">3–5</option>
+              <option value="yli 5">Yli 5</option>
+            </select>
+          </div>
+
+          <div class="kentta">
+            <label for="viesti">Viesti lukupiirille</label>
+            <textarea id="viesti" name="viesti" rows="5" maxlength="500"
+                      placeholder="Esim. kirjatoive seuraavalle kerralle"></textarea>
+          </div>
+        </fieldset>
+
+        <div class="painikkeet">
+          <button type="submit"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Lähetä</button>
+          <button type="reset" class="toissijainen"><i class="fa-solid fa-eraser" aria-hidden="true"></i> Tyhjennä</button>
+        </div>
+      </form>
+
+      <!-- Tulos kirjoitetaan tähän. aria-live kertoo ruudunlukijalle, kun sisältö muuttuu -->
+      <div id="tulos" class="tulos" aria-live="polite" hidden></div>
+    </main>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kirjavinkki – etusivu</title>
+  <meta name="description" content="Kirjavinkin etusivu: kuukauden teemat kuvakarusellissa.">
+  <!-- Teema asetetaan heti, ennen kuin sivu piirretään, jotta väri ei välähdä -->
+  <script src="js/teema-alku.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/yhteinen.js" defer></script>
+  <script src="js/karuselli.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Siirry sisältöön</a>
+
+  <header class="site-header">
+    <a class="logo" href="index.html"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Kirjavinkki</a>
+
+    <!-- Hampurilaispainike näkyy vain mobiilissa -->
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="paavalikko">
+      <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      <span class="visually-hidden">Valikko</span>
+    </button>
+
+    <nav id="paavalikko" class="main-nav" aria-label="Päävalikko">
+      <ul>
+          <li><a href="index.html" aria-current="page">Etusivu</a></li>
+          <li><a href="galleria.html">Galleria</a></li>
+          <li><a href="peli.html">Muistipeli</a></li>
+      </ul>
+      <!-- Teemapainike navipalkissa -->
+      <button class="theme-toggle" type="button" aria-pressed="false">
+        <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        <span class="theme-label">Tumma teema</span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1>Tervetuloa Kirjavinkkiin</h1>
+    <p class="lead">Lukuvinkkejä, kuvia kirjojen maailmasta ja pieni muistipeli taukoa varten.</p>
+
+    <!-- Kuvakaruselli: kaikki diat ovat HTML:ssä, JavaScript näyttää yhden kerrallaan -->
+    <section class="carousel" aria-roledescription="karuselli" aria-label="Kuukauden teemat">
+      <div class="slides">
+        <figure class="slide">
+          <img src="https://images.unsplash.com/photo-1673162802561-dd53ec4be651?w=1200&amp;q=75&amp;auto=format&amp;fit=crop" alt="Kirjaston pitkät hyllyrivit" width="1200" height="600">
+          <figcaption><strong>Kuukauden teema: klassikot</strong> Tammikuussa luemme Seitsemän veljestä.</figcaption>
+        </figure>
+        <figure class="slide" hidden>
+          <img src="https://images.unsplash.com/photo-1541963463532-d68292c34b19?w=1200&amp;q=75&amp;auto=format&amp;fit=crop" alt="Avoin kirja vuoristomaiseman edessä" width="1200" height="600">
+          <figcaption><strong>Seikkailukirjat</strong> Tarinoita, jotka vievät kauas kotisohvalta.</figcaption>
+        </figure>
+        <figure class="slide" hidden>
+          <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=1200&amp;q=75&amp;auto=format&amp;fit=crop" alt="Kirja, silmälasit ja cappuccino pöydällä" width="1200" height="600">
+          <figcaption><strong>Lukupiiri kokoontuu</strong> Joka kuun ensimmäinen tiistai klo 18.</figcaption>
+        </figure>
+        <figure class="slide" hidden>
+          <img src="https://images.unsplash.com/photo-1512331455279-c8ae8178f586?w=1200&amp;q=75&amp;auto=format&amp;fit=crop" alt="Avoin kirja valojen ja syksyn lehtien keskellä" width="1200" height="600">
+          <figcaption><strong>Fantasian maailmat</strong> Tolkienista nykyfantasiaan.</figcaption>
+        </figure>
+      </div>
+
+      <div class="carousel-controls">
+        <button type="button" class="prev" aria-label="Edellinen kuva"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+        <!-- Pisteet luodaan JavaScriptillä diojen määrän mukaan -->
+        <div class="dots"></div>
+        <button type="button" class="next" aria-label="Seuraava kuva"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+        <button type="button" class="pause" aria-label="Pysäytä automaattinen vaihto"><i class="fa-solid fa-pause" aria-hidden="true"></i></button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Mitä sivustolla on?</h2>
+      <p>Galleriassa on kuvia kirjahyllyistä ja lukunurkkauksista. Klikkaa kuvaa, niin se aukeaa suurena. Muistipelissä etsitään kirjaikonien pareja.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Kirjavinkki – opiskeluprojekti, Verkkosivustotekniikat 2026 · Kuvat: <a href="https://unsplash.com">Unsplash</a></p>
+  </footer>
+</body>
+</html>

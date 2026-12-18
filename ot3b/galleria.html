@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galleria – Kirjavinkki</title>
+  <meta name="description" content="Kuvagalleria kirjahyllyistä ja lukunurkkauksista. Kuvat aukeavat suurena lightboxissa.">
+  <!-- Teema asetetaan heti, ennen kuin sivu piirretään, jotta väri ei välähdä -->
+  <script src="js/teema-alku.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/yhteinen.js" defer></script>
+  <script src="js/galleria.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Siirry sisältöön</a>
+
+  <header class="site-header">
+    <a class="logo" href="index.html"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Kirjavinkki</a>
+
+    <!-- Hampurilaispainike näkyy vain mobiilissa -->
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="paavalikko">
+      <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      <span class="visually-hidden">Valikko</span>
+    </button>
+
+    <nav id="paavalikko" class="main-nav" aria-label="Päävalikko">
+      <ul>
+          <li><a href="index.html">Etusivu</a></li>
+          <li><a href="galleria.html" aria-current="page">Galleria</a></li>
+          <li><a href="peli.html">Muistipeli</a></li>
+      </ul>
+      <!-- Teemapainike navipalkissa -->
+      <button class="theme-toggle" type="button" aria-pressed="false">
+        <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        <span class="theme-label">Tumma teema</span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1>Galleria</h1>
+    <p>Klikkaa kuvaa, niin se aukeaa suurena. Kuvaa voi vaihtaa nuolipainikkeilla tai näppäimistön nuolilla.</p>
+
+    <!-- Galleria: kuvat ovat painikkeita, jotta ne toimivat myös näppäimistöllä -->
+    <ul class="gallery">
+      <li>
+        <button type="button" class="gallery-item" data-index="0">
+          <img src="https://images.unsplash.com/photo-1457276587196-a9d53d84c58b?w=600&amp;q=75&amp;auto=format&amp;fit=crop" data-large="https://images.unsplash.com/photo-1457276587196-a9d53d84c58b?w=1600&amp;q=75&amp;auto=format&amp;fit=crop" alt="Puinen kirjahylly täynnä kirjoja" width="600" height="400" loading="lazy">
+        </button>
+      </li>
+      <li>
+        <button type="button" class="gallery-item" data-index="1">
+          <img src="https://images.unsplash.com/photo-1600181982553-ce7d36051c01?w=600&amp;q=75&amp;auto=format&amp;fit=crop" data-large="https://images.unsplash.com/photo-1600181982553-ce7d36051c01?w=1600&amp;q=75&amp;auto=format&amp;fit=crop" alt="Vanha puinen kirjahylly" width="600" height="400" loading="lazy">
+        </button>
+      </li>
+      <li>
+        <button type="button" class="gallery-item" data-index="2">
+          <img src="https://images.unsplash.com/photo-1550399105-c4db5fb85c18?w=600&amp;q=75&amp;auto=format&amp;fit=crop" data-large="https://images.unsplash.com/photo-1550399105-c4db5fb85c18?w=1600&amp;q=75&amp;auto=format&amp;fit=crop" alt="Pino vanhoja kirjoja" width="600" height="400" loading="lazy">
+        </button>
+      </li>
+      <li>
+        <button type="button" class="gallery-item" data-index="3">
+          <img src="https://images.unsplash.com/photo-1513185041617-8ab03f83d6c5?w=600&amp;q=75&amp;auto=format&amp;fit=crop" data-large="https://images.unsplash.com/photo-1513185041617-8ab03f83d6c5?w=1600&amp;q=75&amp;auto=format&amp;fit=crop" alt="Ruskeita kirjanselkiä lähikuvassa" width="600" height="400" loading="lazy">
+        </button>
+      </li>
+      <li>
+        <button type="button" class="gallery-item" data-index="4">
+          <img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?w=600&amp;q=75&amp;auto=format&amp;fit=crop" data-large="https://images.unsplash.com/photo-1532012197267-da84d127e765?w=1600&amp;q=75&amp;auto=format&amp;fit=crop" alt="Avoin kirja leijuu kirjapinon yllä" width="600" height="400" loading="lazy">
+        </button>
+      </li>
+      <li>
+        <button type="button" class="gallery-item" data-index="5">
+          <img src="https://images.unsplash.com/photo-1457369804613-52c61a468e7d?w=600&amp;q=75&amp;auto=format&amp;fit=crop" data-large="https://images.unsplash.com/photo-1457369804613-52c61a468e7d?w=1600&amp;q=75&amp;auto=format&amp;fit=crop" alt="Avoimia kirjoja päällekkäin" width="600" height="400" loading="lazy">
+        </button>
+      </li>
+      <li>
+        <button type="button" class="gallery-item" data-index="6">
+          <img src="https://images.unsplash.com/photo-1513094116080-a9255c930d1a?w=600&amp;q=75&amp;auto=format&amp;fit=crop" data-large="https://images.unsplash.com/photo-1513094116080-a9255c930d1a?w=1600&amp;q=75&amp;auto=format&amp;fit=crop" alt="Punaisia ruusuja kirjan päällä" width="600" height="400" loading="lazy">
+        </button>
+      </li>
+      <li>
+        <button type="button" class="gallery-item" data-index="7">
+          <img src="https://images.unsplash.com/photo-1630343710506-89f8b9f21d31?w=600&amp;q=75&amp;auto=format&amp;fit=crop" data-large="https://images.unsplash.com/photo-1630343710506-89f8b9f21d31?w=1600&amp;q=75&amp;auto=format&amp;fit=crop" alt="Henkilö lukee kirjaa viltin päällä" width="600" height="400" loading="lazy">
+        </button>
+      </li>
+      <li>
+        <button type="button" class="gallery-item" data-index="8">
+          <img src="https://images.unsplash.com/photo-1741795822895-efe35bad6761?w=600&amp;q=75&amp;auto=format&amp;fit=crop" data-large="https://images.unsplash.com/photo-1741795822895-efe35bad6761?w=1600&amp;q=75&amp;auto=format&amp;fit=crop" alt="Kirjaston hyllyrivejä" width="600" height="400" loading="lazy">
+        </button>
+      </li>
+    </ul>
+
+    <!-- Lightbox: dialog-elementti avautuu sivun päälle -->
+    <dialog class="lightbox" aria-label="Suurennettu kuva">
+      <figure>
+        <!-- Aloituskuva; JavaScript vaihtaa tilalle klikatun kuvan -->
+        <img src="https://images.unsplash.com/photo-1457276587196-a9d53d84c58b?w=1600&amp;q=75&amp;auto=format&amp;fit=crop" alt="Puinen kirjahylly täynnä kirjoja">
+        <figcaption></figcaption>
+      </figure>
+      <button type="button" class="lb-prev" aria-label="Edellinen kuva"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+      <button type="button" class="lb-next" aria-label="Seuraava kuva"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+      <button type="button" class="lb-close" aria-label="Sulje"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </dialog>
+  </main>
+
+  <footer class="site-footer">
+    <p>Kirjavinkki – opiskeluprojekti, Verkkosivustotekniikat 2026 · Kuvat: <a href="https://unsplash.com">Unsplash</a></p>
+  </footer>
+</body>
+</html>

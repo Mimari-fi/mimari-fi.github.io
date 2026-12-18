@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kirjavinkki – 12 kirjaa (CSS Grid)</title>
+  <meta name="description" content="Kirjavinkin 12 suosituskirjaa korteissa. Sivun asettelu on tehty CSS Gridillä.">
+  <!-- Font Awesome 6 -ikonit -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Grid-säiliö: kaikki osiot ovat sen suoria lapsia -->
+  <div class="sivu">
+
+    <nav class="navigaatio" aria-label="Päävalikko">
+      <ul>
+        <li><a href="index.html" aria-current="page"><i class="fa-solid fa-house" aria-hidden="true"></i> Etusivu</a></li>
+        <li><a href="#"><i class="fa-solid fa-book" aria-hidden="true"></i> Kirjat</a></li>
+        <li><a href="#"><i class="fa-solid fa-masks-theater" aria-hidden="true"></i> Genret</a></li>
+        <li><a href="lomake.html"><i class="fa-solid fa-users" aria-hidden="true"></i> Lukupiiri</a></li>
+        <li><a href="#"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Yhteystiedot</a></li>
+      </ul>
+    </nav>
+
+    <header class="otsikko">
+      <h1>Kirjavinkki</h1>
+      <p>12 kirjaa, jotka jokaisen kannattaa lukea</p>
+    </header>
+
+    <!-- display: contents: main on semanttinen kääre, mutta kortit osallistuvat silti gridiin -->
+    <main>
+      <article class="kortti kortti1">
+        <img class="korttikuva" src="https://images.unsplash.com/photo-1457276587196-a9d53d84c58b?w=600&amp;q=75&amp;auto=format&amp;fit=crop" alt="Puinen kirjahylly täynnä kirjoja" width="600" height="400" loading="lazy">
+        <h2>Tuntematon sotilas</h2>
+        <p class="kirjailija">Väinö Linna, 1954</p>
+        <p>Konekiväärikomppanian tie jatkosodassa.</p>
+      </article>
+      <article class="kortti kortti2">
+        <img class="korttikuva" src="https://images.unsplash.com/photo-1600181982553-ce7d36051c01?w=600&amp;q=75&amp;auto=format&amp;fit=crop" alt="Vanha puinen kirjahylly" width="600" height="400" loading="lazy">
+        <h2>Seitsemän veljestä</h2>
+        <p class="kirjailija">Aleksis Kivi, 1870</p>
+        <p>Seitsemän veljeksen kasvutarina metsän laidalla.</p>
+      </article>
+      <article class="kortti kortti3">
+        <img class="korttikuva" src="https://images.unsplash.com/photo-1550399105-c4db5fb85c18?w=600&amp;q=75&amp;auto=format&amp;fit=crop" alt="Pino vanhoja kirjoja" width="600" height="400" loading="lazy">
+        <h2>Sinuhe egyptiläinen</h2>
+        <p class="kirjailija">Mika Waltari, 1945</p>
+        <p>Lääkärin elämä muinaisessa Egyptissä.</p>
+      </article>
+      <article class="kortti kortti4">
+        <img class="korttikuva" src="https://images.unsplash.com/photo-1513185041617-8ab03f83d6c5?w=600&amp;q=75&amp;auto=format&amp;fit=crop" alt="Ruskeita kirjanselkiä lähikuvassa" width="600" height="400" loading="lazy">
+        <h2>Puhdistus</h2>
+        <p class="kirjailija">Sofi Oksanen, 2008</p>
+        <p>Kahden naisen kohtalo Virossa.</p>
+      </article>
+      <article class="kortti kortti5">
+        <img class="korttikuva" src="https://images.unsplash.com/photo-1512331455279-c8ae8178f586?w=600&amp;q=75&amp;auto=format&amp;fit=crop" alt="Avoin kirja valojen ja lehtien keskellä" width="600" height="400" loading="lazy">
+        <h2>Muumipeikko ja pyrstötähti</h2>
+        <p class="kirjailija">Tove Jansson, 1946</p>
+        <p>Muumilaakso odottaa pyrstötähteä.</p>
+      </article>
+      <article class="kortti kortti6">
+        <img class="korttikuva" src="https://images.unsplash.com/photo-1541963463532-d68292c34b19?w=600&amp;q=75&amp;auto=format&amp;fit=crop" alt="Avoin kirja vuoristomaiseman edessä" width="600" height="400" loading="lazy">
+        <h2>Taru sormusten herrasta</h2>
+        <p class="kirjailija">J. R. R. Tolkien, 1954</p>
+        <p>Sormus on tuhottava ennen kuin on myöhäistä.</p>
+      </article>
+      <article class="kortti kortti7">
+        <img class="korttikuva" src="https://images.unsplash.com/photo-1666172879535-d187242d893f?w=600&amp;q=75&amp;auto=format&amp;fit=crop" alt="Kirja syksyn lehtien päällä" width="600" height="400" loading="lazy">
+        <h2>Hobitti</h2>
+        <p class="kirjailija">J. R. R. Tolkien, 1937</p>
+        <p>Bilbo lähtee seikkailuun vastoin tahtoaan.</p>
+      </article>
+      <article class="kortti kortti8">
+        <img class="korttikuva" src="https://images.unsplash.com/photo-1532012197267-da84d127e765?w=600&amp;q=75&amp;auto=format&amp;fit=crop" alt="Avoin kirja leijuu kirjapinon yllä" width="600" height="400" loading="lazy">
+        <h2>Harry Potter ja viisasten kivi</h2>
+        <p class="kirjailija">J. K. Rowling, 1997</p>
+        <p>Orpopoika saa kutsun velhokouluun.</p>
+      </article>
+      <article class="kortti kortti9">
+        <img class="korttikuva" src="https://images.unsplash.com/photo-1457369804613-52c61a468e7d?w=600&amp;q=75&amp;auto=format&amp;fit=crop" alt="Avoimia kirjoja päällekkäin" width="600" height="400" loading="lazy">
+        <h2>1984</h2>
+        <p class="kirjailija">George Orwell, 1949</p>
+        <p>Isoveli valvoo, ja totuus kirjoitetaan uudelleen.</p>
+      </article>
+      <article class="kortti kortti10">
+        <img class="korttikuva" src="https://images.unsplash.com/photo-1513094116080-a9255c930d1a?w=600&amp;q=75&amp;auto=format&amp;fit=crop" alt="Punaisia ruusuja kirjan päällä" width="600" height="400" loading="lazy">
+        <h2>Ylpeys ja ennakkoluulo</h2>
+        <p class="kirjailija">Jane Austen, 1813</p>
+        <p>Elizabeth Bennet ja herra Darcy.</p>
+      </article>
+      <article class="kortti kortti11">
+        <img class="korttikuva" src="https://images.unsplash.com/photo-1610116306796-6fea9f4fae38?w=600&amp;q=75&amp;auto=format&amp;fit=crop" alt="Pino avattuja pokkareita" width="600" height="400" loading="lazy">
+        <h2>Rikos ja rangaistus</h2>
+        <p class="kirjailija">Fjodor Dostojevski, 1866</p>
+        <p>Murha ja omatunto Pietarissa.</p>
+      </article>
+      <article class="kortti kortti12">
+        <img class="korttikuva" src="https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=600&amp;q=75&amp;auto=format&amp;fit=crop" alt="Avoin kirja kirjapinon päällä" width="600" height="400" loading="lazy">
+        <h2>Sadan vuoden yksinäisyys</h2>
+        <p class="kirjailija">Gabriel García Márquez, 1967</p>
+        <p>Buendían suvun tarina Macondossa.</p>
+      </article>
+    </main>
+
+    <!-- Mainos: kuva ja teksti samassa grid-solussa päällekkäin (EXTRA) -->
+    <aside class="mainos mainos1" aria-label="Mainos">
+      <img class="mainoskuva" src="https://images.unsplash.com/photo-1741795822895-efe35bad6761?w=600&amp;q=75&amp;auto=format&amp;fit=crop" alt="" width="600" height="400">
+      <div class="mainosteksti">
+        <h2 class="mainosotsikko">Kirjamessut 2027</h2>
+        <p>Tapaa kirjailijat ja löydä uudet suosikit.</p>
+      </div>
+    </aside>
+
+    <aside class="mainos mainos2" aria-label="Mainos">
+      <img class="mainoskuva" src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=600&amp;q=75&amp;auto=format&amp;fit=crop" alt="" width="600" height="400">
+      <div class="mainosteksti">
+        <h2 class="mainosotsikko">Liity lukupiiriin</h2>
+        <p>Yksi kirja kuussa, kahvia ja hyvää seuraa. <a href="lomake.html">Ilmoittaudu</a></p>
+      </div>
+    </aside>
+
+  </div>
+</body>
+</html>
