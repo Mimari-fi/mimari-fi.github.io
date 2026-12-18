@@ -8,6 +8,7 @@
   overflow: hidden;            /* zoomaava kuva ei valu laatikon yli */
   isolation: isolate;          /* ::before jää tekstin taakse */
   background-image: none;      /* kuva siirretään ::before-elementtiin */
+  background-color: #3b2a1f;   /* tumma varaväri: teksti on luettava, vaikka kuva ei latautuisi */
 }
 
 /* Taustakuva omassa kerroksessaan, jotta vain kuva liikkuu, teksti ei */

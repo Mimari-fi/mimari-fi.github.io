@@ -160,7 +160,6 @@ main {
 
 .mainos {
   display: grid;               /* mainoksen sisällä oma grid, jossa yksi solu */
-  height: 260px;
   border-radius: 8px;
   overflow: hidden;
   margin-bottom: 1rem;
@@ -174,7 +173,7 @@ main {
 
 .mainoskuva {
   width: 100%;
-  height: 100%;
+  height: 260px;               /* kuva määrää solun korkeuden */
   object-fit: cover;
 }
 
