@@ -30,7 +30,7 @@ form.addEventListener("submit", function (event) {
   result.innerHTML = "";
 
   const greeting = document.createElement("h2");
-  greeting.textContent = "Kiitos, " + name + "! Ilmoittautumisesi on vastaanotettu.";
+  greeting.textContent = "Kiitos mielenkiinnosta, " + name + "! Ilmoittautumisesi on vastaanotettu.";
   result.appendChild(greeting);
 
   const list = document.createElement("dl");

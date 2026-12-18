@@ -7,7 +7,7 @@ const prevButton = document.querySelector(".carousel .prev");
 const nextButton = document.querySelector(".carousel .next");
 const pauseButton = document.querySelector(".carousel .pause");
 
-const INTERVAL_MS = 5000;   // automaattisen vaihdon väli millisekunteina
+const INTERVAL_MS = 4000;   // automaattisen vaihdon väli millisekunteina
 let current = 0;
 let timer = null;
 
