@@ -160,7 +160,7 @@ main {
 
 .mainos {
   display: grid;               /* mainoksen sisällä oma grid, jossa yksi solu */
-  min-height: 220px;
+  height: 260px;
   border-radius: 8px;
   overflow: hidden;
   margin-bottom: 1rem;
@@ -190,6 +190,7 @@ main {
 }
 
 .mainosotsikko {
+  margin: 0;
   font-family: Georgia, serif;
   font-size: 1.4rem;
   font-weight: bold;
