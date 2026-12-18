@@ -1,0 +1,389 @@
+/* ===== Perusasetukset ===== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #fbf7f0;
+  color: #3b2a1f;
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+h1,
+h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #8b3a1a;
+  line-height: 1.2;
+}
+
+a {
+  color: #8b3a1a;
+}
+
+:focus-visible {
+  outline: 3px solid #2f5d50;
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 10;
+  background: #ffffff;
+  padding: 0.5rem 1rem;
+}
+
+/* ===== Header ja navigaatio ===== */
+
+.site-header {
+  background-color: #3b2a1f;
+  color: #fbf7f0;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.logo {
+  color: #fbf7f0;
+  font-family: Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.site-header nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;             /* linkit rivittyvät kapealla näytöllä */
+  gap: 0.25rem;
+}
+
+.site-header nav a {
+  display: block;
+  color: #fbf7f0;
+  text-decoration: none;
+  padding: 0.4rem 0.7rem;
+  border-radius: 6px;
+}
+
+.site-header nav a:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.site-header nav a[aria-current="page"] {
+  background-color: #fbf7f0;
+  color: #3b2a1f;
+}
+
+/* ===== Pääsisältö ja footer ===== */
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.lead {
+  font-size: 1.15rem;
+}
+
+.status {
+  font-style: italic;
+  color: #6b5442;
+}
+
+.status.error {
+  font-style: normal;
+  font-weight: bold;
+  color: #b00020;
+}
+
+.site-footer {
+  background-color: #3b2a1f;
+  color: #fbf7f0;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+}
+
+.site-footer p {
+  margin: 0.2rem 0;
+}
+
+.site-footer a {
+  color: #e8cfa0;
+}
+
+/* Yhteinen laatikko */
+.panel,
+.panel-text,
+.weather,
+.event {
+  background-color: #ffffff;
+  border: 1px solid #e3d6c2;
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+
+/* Tietoparit: otsikko vasemmalla, arvo oikealla */
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.35rem 1rem;
+  margin: 0;
+}
+
+.facts dt {
+  font-weight: 600;
+}
+
+.facts dd {
+  margin: 0;
+}
+
+/* ===== Etusivu ===== */
+
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.panel img {
+  width: 100%;
+  height: auto;
+}
+
+.panel h2 {
+  margin-top: 0;
+}
+
+.panel-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+/* ===== Pikkujoulu ===== */
+
+.xmas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.xmas .panel-text {
+  grid-column: 1 / -1;         /* teemalaatikko koko leveydelle */
+}
+
+.panel-text h2 {
+  margin-top: 0;
+}
+
+.program li,
+.names li {
+  margin-bottom: 0.3rem;
+}
+
+.names {
+  columns: 2;                  /* nimet kahteen palstaan */
+}
+
+/* ===== Sää ===== */
+
+.weather {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem 2.5rem;
+  max-width: 720px;
+}
+
+.weather-icon {
+  font-size: 5rem;
+  color: #8b3a1a;
+}
+
+.temperature {
+  font-size: 3rem;
+  font-weight: bold;
+  margin: 0;
+  line-height: 1;
+}
+
+.weather-text {
+  font-size: 1.25rem;
+  margin: 0.25rem 0 0;
+}
+
+/* ===== Tapahtumat ===== */
+
+.events {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+.event {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.event img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.event div {
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+.event h2 {
+  font-size: 1.2rem;
+  margin: 0 0 0.25rem;
+}
+
+.event p {
+  margin: 0 0 0.5rem;
+}
+
+.event-time {
+  font-weight: 600;
+  color: #2f5d50;
+}
+
+.event-price {
+  font-style: italic;
+}
+
+/* ===== Kamerat ===== */
+
+.refresh {
+  font: inherit;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 6px;
+  background-color: #8b3a1a;
+  color: #ffffff;
+  cursor: pointer;
+  margin-bottom: 1rem;
+}
+
+.cameras {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.25rem;
+}
+
+.cameras figure {
+  margin: 0;
+  background-color: #ffffff;
+  border: 1px solid #e3d6c2;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.cameras img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cameras figcaption {
+  padding: 0.6rem 0.9rem;
+}
+
+/* ===== Junat ===== */
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+}
+
+caption {
+  text-align: left;
+  font-weight: bold;
+  padding-bottom: 0.5rem;
+}
+
+th,
+td {
+  border: 1px solid #d8c8b0;
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+th {
+  background-color: #3b2a1f;
+  color: #fbf7f0;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #faf4ea;
+}
+
+/* ===== Mobiili ===== */
+
+@media (max-width: 700px) {
+  .site-header nav ul {
+    gap: 0.15rem;
+  }
+
+  .site-header nav a {
+    font-size: 0.9rem;
+    padding: 0.35rem 0.5rem;
+  }
+
+  main {
+    padding: 1.25rem 1rem;
+  }
+
+  .panel {
+    grid-template-columns: 1fr;
+  }
+
+  .names {
+    columns: 1;
+  }
+
+  .weather-icon {
+    font-size: 3.5rem;
+  }
+}

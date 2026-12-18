@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Junat Helsingistä Keravalle – Kirjavinkki</title>
+  <meta name="description" content="Seuraavat Helsingistä lähtevät junat, jotka pysähtyvät Keravalla. Tiedot Fintrafficin Digitraffic-palvelusta.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/apu.js" defer></script>
+  <script src="js/junat.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Siirry sisältöön</a>
+
+  <header class="site-header">
+    <a class="logo" href="index.html"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Kirjavinkki</a>
+    <nav aria-label="Päävalikko">
+      <ul>
+        <li><a href="index.html"><i class="fa-solid fa-code" aria-hidden="true"></i> Verkkosivustotekniikat</a></li>
+        <li><a href="pikkujoulu.html"><i class="fa-solid fa-gifts" aria-hidden="true"></i> Pikkujoulu</a></li>
+        <li><a href="saa.html"><i class="fa-solid fa-cloud-sun" aria-hidden="true"></i> Sää</a></li>
+        <li><a href="tapahtumat.html"><i class="fa-solid fa-masks-theater" aria-hidden="true"></i> Tapahtumat</a></li>
+        <li><a href="kamerat.html"><i class="fa-solid fa-video" aria-hidden="true"></i> Liikennekamerat</a></li>
+        <li><a href="junat.html" aria-current="page"><i class="fa-solid fa-train" aria-hidden="true"></i> Junat</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1>Junat Helsingistä Keravalle</h1>
+    <p class="lead">Seuraavat Helsingistä lähtevät junat, jotka pysähtyvät Keravalla.</p>
+
+    <!-- Latausilmoitus ja virheet näytetään tässä. aria-live kertoo muutoksesta ruudunlukijalle -->
+    <p class="status" id="status" aria-live="polite">Ladataan tietoja…</p>
+
+    <div class="table-wrapper">
+      <table id="trainTable" hidden>
+        <caption>Helsinki → Kerava, seuraavat lähdöt</caption>
+        <thead>
+          <tr>
+            <th scope="col">Juna</th>
+            <th scope="col">Lähtee Helsingistä</th>
+            <th scope="col">Raide</th>
+            <th scope="col">Saapuu Keravalle</th>
+            <th scope="col">Määränpää</th>
+            <th scope="col">Tyyppi</th>
+          </tr>
+        </thead>
+        <tbody id="trains"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Kirjavinkki – opiskeluprojekti, Verkkosivustotekniikat 2026</p>
+    <p>Tietolähde: Fintraffic / <a href="https://www.digitraffic.fi/">digitraffic.fi</a>, lisenssi CC 4.0 BY</p>
+  </footer>
+</body>
+</html>

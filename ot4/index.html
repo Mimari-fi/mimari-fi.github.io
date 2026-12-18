@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verkkosivustotekniikat – JSON-harjoitus</title>
+  <meta name="description" content="Verkkosivustotekniikat-opintojakson tiedot haettuna JSON-tiedostosta.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/apu.js" defer></script>
+  <script src="js/etusivu.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Siirry sisältöön</a>
+
+  <header class="site-header">
+    <a class="logo" href="index.html"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Kirjavinkki</a>
+    <nav aria-label="Päävalikko">
+      <ul>
+        <li><a href="index.html" aria-current="page"><i class="fa-solid fa-code" aria-hidden="true"></i> Verkkosivustotekniikat</a></li>
+        <li><a href="pikkujoulu.html"><i class="fa-solid fa-gifts" aria-hidden="true"></i> Pikkujoulu</a></li>
+        <li><a href="saa.html"><i class="fa-solid fa-cloud-sun" aria-hidden="true"></i> Sää</a></li>
+        <li><a href="tapahtumat.html"><i class="fa-solid fa-masks-theater" aria-hidden="true"></i> Tapahtumat</a></li>
+        <li><a href="kamerat.html"><i class="fa-solid fa-video" aria-hidden="true"></i> Liikennekamerat</a></li>
+        <li><a href="junat.html"><i class="fa-solid fa-train" aria-hidden="true"></i> Junat</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1>Verkkosivustotekniikat</h1>
+    <p class="lead">Tämän sivun sisältö haetaan JSON-tiedostosta JavaScriptin fetch-funktiolla.</p>
+
+    <!-- Latausilmoitus ja virheet näytetään tässä. aria-live kertoo muutoksesta ruudunlukijalle -->
+    <p class="status" id="status" aria-live="polite">Ladataan tietoja…</p>
+
+    <article class="panel" id="course" hidden>
+      <img id="courseImage" src="data:," alt="" width="400" height="300">
+      <div>
+        <h2 id="courseTitle"></h2>
+        <p id="courseDescription"></p>
+        <!-- Opintojakson tiedot (sisäkkäinen objekti) -->
+        <dl class="facts">
+          <dt>Opintojakso</dt><dd id="courseName"></dd>
+          <dt>Tunnus</dt><dd id="courseCode"></dd>
+          <dt>Laajuus</dt><dd id="courseCredits"></dd>
+        </dl>
+      </div>
+    </article>
+
+    <section class="panel-list" id="topicsSection" hidden>
+      <div>
+        <h2>Sisältö</h2>
+        <!-- Taulukko merkkijonoja -->
+        <ul id="contents"></ul>
+      </div>
+      <div>
+        <h2>Tekniikat ja oppaat</h2>
+        <!-- Taulukko objekteja: aihe ja linkki -->
+        <ul id="techniques"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Kirjavinkki – opiskeluprojekti, Verkkosivustotekniikat 2026</p>
+    <p>Tietolähde: <a href="https://jaakkola.github.io/json/verkkosivusto.json">verkkosivusto.json</a></p>
+  </footer>
+</body>
+</html>

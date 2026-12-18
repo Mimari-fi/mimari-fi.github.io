@@ -1,0 +1,41 @@
+{
+  "nimi": "Kirjavinkin pikkujoulut 2026",
+  "teema": {
+    "otsikko": "Pukeudu lempikirjasi hahmoksi",
+    "kuvaus": "Tule juhliin lempikirjasi hahmona. Muut yrittävät arvata, kuka olet ja mistä kirjasta."
+  },
+  "aika": {
+    "paiva": "2026-12-19",
+    "alkaa": "18:00",
+    "paattyy": "23:00"
+  },
+  "tila": {
+    "nimi": "Kirjaston kokoustila Lukusali",
+    "osoite": {
+      "katu": "Kirjastokatu 1",
+      "postinumero": "00100",
+      "kaupunki": "Helsinki"
+    },
+    "kapasiteetti": 30,
+    "esteeton": true
+  },
+  "osallistujamaara": 8,
+  "osallistujat": [
+    "Aino Lehtonen",
+    "Eero Virtanen",
+    "Helmi Korhonen",
+    "Jussi Mäkinen",
+    "Lumi Nieminen",
+    "Onni Heikkinen",
+    "Sara Laine",
+    "Veeti Koskinen"
+  ],
+  "tarjoilu": ["glögi", "joulutorttuja", "piparkakkuja", "kasvissosekeitto"],
+  "ohjelma": [
+    { "klo": "18:00", "tapahtuma": "Glögi ja tervetuloa" },
+    { "klo": "18:30", "tapahtuma": "Arvaa hahmo -kierros" },
+    { "klo": "19:30", "tapahtuma": "Ruokailu" },
+    { "klo": "20:30", "tapahtuma": "Kirjanvaihto: tuo yksi kirja, vie toinen" },
+    { "klo": "21:30", "tapahtuma": "Parhaan asun palkinto" }
+  ]
+}

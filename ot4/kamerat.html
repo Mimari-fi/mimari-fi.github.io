@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Liikennekamerat Pasilassa – Kirjavinkki</title>
+  <meta name="description" content="Pasilan lähellä Hakamäentiellä olevien kelikameroiden tuoreimmat kuvat Fintrafficin Digitraffic-palvelusta.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/apu.js" defer></script>
+  <script src="js/kamerat.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Siirry sisältöön</a>
+
+  <header class="site-header">
+    <a class="logo" href="index.html"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Kirjavinkki</a>
+    <nav aria-label="Päävalikko">
+      <ul>
+        <li><a href="index.html"><i class="fa-solid fa-code" aria-hidden="true"></i> Verkkosivustotekniikat</a></li>
+        <li><a href="pikkujoulu.html"><i class="fa-solid fa-gifts" aria-hidden="true"></i> Pikkujoulu</a></li>
+        <li><a href="saa.html"><i class="fa-solid fa-cloud-sun" aria-hidden="true"></i> Sää</a></li>
+        <li><a href="tapahtumat.html"><i class="fa-solid fa-masks-theater" aria-hidden="true"></i> Tapahtumat</a></li>
+        <li><a href="kamerat.html" aria-current="page"><i class="fa-solid fa-video" aria-hidden="true"></i> Liikennekamerat</a></li>
+        <li><a href="junat.html"><i class="fa-solid fa-train" aria-hidden="true"></i> Junat</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1>Liikennekamerat Pasilan lähellä</h1>
+    <p class="lead">Kolme Pasilan asemaa lähintä kelikameraa Hakamäentiellä. Kuvat päivittyvät noin 10 minuutin välein.</p>
+
+    <!-- Latausilmoitus ja virheet näytetään tässä. aria-live kertoo muutoksesta ruudunlukijalle -->
+    <p class="status" id="status" aria-live="polite">Ladataan tietoja…</p>
+
+    <button type="button" class="refresh" id="refresh"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Päivitä kuvat</button>
+    <ul class="cameras" id="cameras"></ul>
+  </main>
+
+  <footer class="site-footer">
+    <p>Kirjavinkki – opiskeluprojekti, Verkkosivustotekniikat 2026</p>
+    <p>Tietolähde: Fintraffic / <a href="https://www.digitraffic.fi/">digitraffic.fi</a>, lisenssi CC 4.0 BY</p>
+  </footer>
+</body>
+</html>
