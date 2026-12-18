@@ -19,7 +19,7 @@
     "kapasiteetti": 30,
     "esteeton": true
   },
-  "osallistujamaara": 8,
+  "osallistujamaara": 9,
   "osallistujat": [
     "Aino Lehtonen",
     "Eero Virtanen",
@@ -28,7 +28,8 @@
     "Lumi Nieminen",
     "Onni Heikkinen",
     "Sara Laine",
-    "Veeti Koskinen"
+    "Veeti Koskinen",
+    "Tarja Turunen"
   ],
   "tarjoilu": ["glögi", "joulutorttuja", "piparkakkuja", "kasvissosekeitto"],
   "ohjelma": [
